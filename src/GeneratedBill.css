@@ -1,0 +1,290 @@
+/* ============================================================
+   GeneratedBill — Invoice preview page
+   ============================================================ */
+
+/* Full-screen overlay */
+.bill-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(3px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  padding: 1.5rem;
+  animation: billOverlayIn 0.2s ease;
+  overflow-y: auto;
+}
+
+@keyframes billOverlayIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* White bill page */
+.bill-page {
+  background: #ffffff;
+  width: 100%;
+  max-width: 680px;
+  border-radius: 0.75rem;
+  padding: 2.5rem 2.75rem;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.22);
+  animation: billPageIn 0.25s cubic-bezier(0.34, 1.3, 0.64, 1);
+  font-family: 'Inter', sans-serif;
+}
+
+@keyframes billPageIn {
+  from { transform: translateY(18px) scale(0.97); opacity: 0; }
+  to   { transform: translateY(0)    scale(1);    opacity: 1; }
+}
+
+/* ---- Header ---- */
+.bill-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1.5rem;
+}
+
+/* Logo block */
+.bill-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 1rem;
+}
+
+.bill-logo-icon {
+  background-color: #52a033;
+  color: #fff;
+  width: 36px;
+  height: 36px;
+  border-radius: 0.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bill-logo-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.bill-store-name {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #1e293b;
+}
+.bill-store-name strong {
+  color: #52a033;
+}
+
+.bill-store-tagline {
+  font-size: 0.7rem;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.bill-store-details p {
+  font-size: 0.82rem;
+  color: #475569;
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* Invoice meta (right side) */
+.bill-meta {
+  text-align: left;
+}
+
+.bill-invoice-title {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #1e293b;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.75rem;
+}
+
+.bill-meta-table {
+  border: none;
+  background: none;
+  box-shadow: none;
+}
+
+.bill-meta-table td {
+  padding: 0.15rem 0.75rem 0.15rem 0;
+  font-size: 0.82rem;
+  border: none;
+  color: #475569;
+  background: none;
+}
+
+.bill-meta-key {
+  color: #94a3b8;
+  white-space: nowrap;
+}
+
+.bill-meta-val {
+  color: #1e293b;
+  font-weight: 600;
+}
+
+/* ---- Divider ---- */
+.bill-divider {
+  border: none;
+  border-top: 1px solid #e2e8f0;
+  margin: 1.25rem 0;
+}
+
+/* ---- Items table ---- */
+.bill-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 0;
+}
+
+.bill-table th {
+  background-color: #f1f5f9;
+  color: #64748b;
+  font-weight: 600;
+  font-size: 0.8rem;
+  padding: 0.65rem 1rem;
+  text-align: left;
+  letter-spacing: 0.02em;
+}
+
+.bill-table td {
+  padding: 0.75rem 1rem;
+  font-size: 0.875rem;
+  color: #1e293b;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.bill-table tr:last-child td {
+  border-bottom: none;
+}
+
+.text-center { text-align: center; }
+.text-right  { text-align: right; }
+
+/* ---- Summary ---- */
+.bill-summary-section {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 0.5rem;
+}
+
+.bill-summary-table {
+  width: 260px;
+  border: none;
+  background: none;
+  box-shadow: none;
+}
+
+.bill-summary-table td {
+  padding: 0.3rem 0.5rem;
+  font-size: 0.875rem;
+  color: #475569;
+  border: none;
+  background: none;
+}
+
+.bill-summary-table tr td:last-child {
+  text-align: right;
+  font-weight: 500;
+  color: #1e293b;
+}
+
+/* ---- Grand Total ---- */
+.bill-grand-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 0.5rem;
+  padding: 0.85rem 0.5rem;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+/* ---- Footer note ---- */
+.bill-footer-note {
+  margin-top: 1.5rem;
+  text-align: center;
+  font-size: 0.78rem;
+  color: #94a3b8;
+  font-style: italic;
+}
+
+/* ============================================================
+   Action Buttons (below the bill, hidden on print)
+   ============================================================ */
+.bill-actions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1.25rem;
+  justify-content: center;
+}
+
+.bill-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.75rem;
+  border-radius: 0.6rem;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: transform 0.12s, opacity 0.15s;
+}
+
+.bill-btn:hover  { opacity: 0.9; }
+.bill-btn:active { transform: scale(0.97); }
+
+.bill-btn-download {
+  background: #52a033;
+  color: #fff;
+}
+
+.bill-btn-print {
+  background: #0ea5e9;
+  color: #fff;
+}
+
+.bill-btn-close {
+  background: #fff;
+  color: #1e293b;
+  border: 1.5px solid #e2e8f0;
+}
+.bill-btn-close:hover { background: #f8fafc; opacity: 1; }
+
+/* ============================================================
+   Print media — hide UI chrome, show only bill-page
+   ============================================================ */
+@media print {
+  body > * { display: none !important; }
+
+  .bill-overlay {
+    position: static !important;
+    background: none !important;
+    backdrop-filter: none !important;
+    padding: 0 !important;
+    display: block !important;
+  }
+
+  .bill-page {
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    max-width: 100% !important;
+    animation: none !important;
+    padding: 1cm 1.5cm !important;
+    display: block !important;
+  }
+
+  .no-print { display: none !important; }
+}
